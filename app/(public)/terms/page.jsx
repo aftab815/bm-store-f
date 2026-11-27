@@ -1,0 +1,14 @@
+import PolicyPage from "@/components/PolicyPage";
+
+export const metadata = { title: "Terms of Service | BM Solicitor", description: "Terms for shopping with BM Solicitor LLC." };
+const sections = [
+    { title: "About these terms", body: ["These terms apply when you browse or place an order with BM Solicitor, operated by BM Solicitor LLC. By placing an order, you agree to these terms, subject to any consumer rights that cannot lawfully be excluded."] },
+    { title: "Products and availability", body: ["We aim to describe and photograph products accurately. Colours may look different across displays. Products are subject to availability; if an item becomes unavailable after you order, we will contact you about an appropriate resolution."] },
+    { title: "Prices, orders and payment", body: ["Prices, currency, taxes, delivery charges and available payment methods are shown during checkout. The current store checkout offers cash on delivery (COD); no online card payment is represented as available. Submitting an order is an offer to buy. We will confirm acceptance and order details through the contact information provided."] },
+    { title: "Delivery", body: ["Delivery destinations, available services, charges and estimated dates should be shown before an order is submitted. If we cannot ship within the promised period, we will contact you to agree a delay or arrange a refund where required by law. Risk in goods passes as provided by applicable consumer law."] },
+    { title: "Returns and consumer rights", body: ["Our Returns & Refunds page explains how to request a return. Nothing in these terms limits mandatory consumer rights in the United States, United Kingdom or another place where you live."] },
+    { title: "Website content and acceptable use", body: ["Store names, copy, photographs, branding and design are owned by BM Solicitor LLC or used with permission. You may use the website for personal shopping and may not misuse, disrupt, scrape or attempt unauthorised access to the service."] },
+    { title: "Liability", body: ["These terms do not exclude liability where exclusion is prohibited by law, including liability for fraud, death or personal injury caused by negligence, or statutory consumer remedies. Subject to that, the store is not responsible for losses that are not reasonably foreseeable or are unrelated to your use of the store."] },
+    { title: "Changes and contact", body: ["We may revise these terms by posting an updated version here. Changes do not remove rights attached to an order already accepted. Questions can be sent to info@bmsolicitor.co."] },
+];
+export default function TermsPage() { return <PolicyPage title="Terms of service" intro="The terms that help keep shopping with BM Solicitor clear, fair and straightforward." sections={sections} /> }
