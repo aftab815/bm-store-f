@@ -4,7 +4,7 @@ import Link from "next/link"
 import { ArrowDownRight, ArrowRight, ArrowUpRight, CircleDollarSign, ClipboardList, Package, ShoppingBag, Sparkles } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 import OrdersAreaChart from "@/components/OrdersAreaChart"
-import { getAdminOrders, getAdminProducts, isSupabaseConfigured } from "@/lib/admin-data"
+import { getAdminOrders, getAdminProducts } from "@/lib/admin-data"
 
 const currency = process.env.NEXT_PUBLIC_CURRENCY_SYMBOL || "$"
 const money = (value) => `${currency}${Number(value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
@@ -57,7 +57,7 @@ export default function AdminDashboard() {
                 <div>
                     <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.17em] text-green-700"><Sparkles size={14} /> Store overview</p>
                     <h1 className="text-3xl font-semibold tracking-tight text-slate-950">Good to see you.</h1>
-                    <p className="mt-2 text-sm text-slate-500">Yahan se apne products aur customer orders manage karein.</p>
+                    <p className="mt-2 text-sm text-slate-500">Manage your products and customer orders.</p>
                 </div>
                 <div className="flex gap-2">
                     <Link href="/admin/orders" className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">View orders <ArrowRight size={15} /></Link>
@@ -88,8 +88,7 @@ export default function AdminDashboard() {
                     {sources.length ? <div className="mt-6 space-y-4">{sources.map(([source, count]) => <div key={source}>
                         <div className="mb-1.5 flex justify-between text-sm"><span className="truncate pr-3 text-slate-700">{source}</span><span className="font-medium text-slate-900">{count}</span></div>
                         <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-green-600" style={{ width: `${Math.max(8, (count / orders.length) * 100)}%` }} /></div>
-                    </div>)}</div> : <div className="mt-7 rounded-xl bg-slate-50 px-4 py-5 text-sm text-slate-500">Abhi koi order record nahi. Customer order place karega to source yahan nazar aayega.</div>}
-                    {orders.length > 0 && <p className="mt-5 text-xs leading-5 text-slate-400">Referral domain aur UTM source save hote hain. Direct visits ko “direct” label milta hai.</p>}
+                    </div>)}</div> : <div className="mt-7 rounded-xl bg-slate-50 px-4 py-5 text-sm text-slate-500">No orders yet. Order sources will appear here when customers place orders.</div>}
                 </div>
             </section>
 
@@ -107,7 +106,6 @@ export default function AdminDashboard() {
                 </table></div> : <div className="px-6 py-12 text-center"><div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-slate-50 text-slate-400"><ShoppingBag size={21} /></div><p className="mt-4 font-medium text-slate-800">Your orders will show here</p><p className="mt-1 text-sm text-slate-500">Orders placed through the storefront appear in this list.</p></div>}
             </section>
 
-            {!isSupabaseConfigured() && <p className="text-center text-xs text-slate-400">Preview data sirf isi browser mein save hota hai; Supabase connect hone par data aapke database mein save hoga.</p>}
         </div>
     )
 }

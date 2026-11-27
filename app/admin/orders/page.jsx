@@ -3,7 +3,7 @@
 import { ArrowUpRight, ChevronDown, MapPin, Package, RefreshCw, Search, ShoppingBag, X } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 import toast from "react-hot-toast"
-import { getAdminOrders, isSupabaseConfigured, updateOrderStatus } from "@/lib/admin-data"
+import { getAdminOrders, updateOrderStatus } from "@/lib/admin-data"
 
 const statuses = ["new", "processing", "shipped", "delivered", "cancelled"]
 const labels = { new: "New", processing: "Processing", shipped: "Shipped", delivered: "Delivered", cancelled: "Cancelled" }
@@ -51,7 +51,7 @@ export default function AdminOrdersPage() {
 
     return <div className="mx-auto max-w-6xl space-y-6 pb-12">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div><p className="mb-2 text-xs font-semibold uppercase tracking-[0.17em] text-green-700">Fulfillment</p><h1 className="text-3xl font-semibold tracking-tight text-slate-950">Orders</h1><p className="mt-2 text-sm text-slate-500">Customer ka order, contact, items, delivery address aur source check karein.</p></div>
+            <div><p className="mb-2 text-xs font-semibold uppercase tracking-[0.17em] text-green-700">Fulfillment</p><h1 className="text-3xl font-semibold tracking-tight text-slate-950">Orders</h1><p className="mt-2 text-sm text-slate-500">Review customer details, items, delivery address, and order source.</p></div>
                 <div className="flex items-center gap-2"><button onClick={() => { setLoading(true); refresh() }} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-600 hover:bg-slate-50"><RefreshCw size={15} /> Refresh</button><div className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm"><span className="font-semibold text-slate-950">{orders.length}</span><span className="ml-2 text-slate-500">total orders</span></div></div>
         </div>
 
@@ -69,10 +69,9 @@ export default function AdminOrdersPage() {
                     <td className="px-6 py-4" onClick={(e) => e.stopPropagation()}><label className="relative inline-flex items-center"><select value={order.status} onChange={(e) => changeStatus(order, e.target.value)} className={`appearance-none rounded-full py-1.5 pl-3 pr-7 text-xs font-medium capitalize ring-1 outline-none ${statusStyles[order.status] || statusStyles.new}`}>{statuses.map((status) => <option key={status} value={status}>{labels[status]}</option>)}</select><ChevronDown size={13} className="pointer-events-none absolute right-2" /></label></td>
                     <td className="px-6 py-4 text-xs text-slate-500">{dateValue(order) ? new Date(dateValue(order)).toLocaleString() : "—"}</td><td className="px-6 py-4 text-right font-semibold text-slate-900">{currency}{Number(order.total || 0).toLocaleString()}</td>
                 </tr>)}</tbody>
-            </table></div> : <div className="px-6 py-14 text-center"><div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-slate-50 text-slate-400"><ShoppingBag size={22} /></div><p className="mt-4 font-medium text-slate-800">{orders.length ? "No orders match this filter" : "No orders yet"}</p><p className="mt-1 text-sm text-slate-500">Customer storefront se pehla order aayega to yahan dikh jayega.</p></div>}
+            </table></div> : <div className="px-6 py-14 text-center"><div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-slate-50 text-slate-400"><ShoppingBag size={22} /></div><p className="mt-4 font-medium text-slate-800">{orders.length ? "No orders match this filter" : "No orders yet"}</p><p className="mt-1 text-sm text-slate-500">Orders placed through the storefront will appear here.</p></div>}
         </section>
 
-        {!isSupabaseConfigured() && <p className="text-center text-xs text-slate-400">Local preview mein orders sirf isi browser mein save hote hain; live database ke liye Supabase connect karein.</p>}
 
         {selected && <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/45 p-4 backdrop-blur-[2px]" onClick={() => setSelected(null)}>
             <div className="my-5 max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-5 shadow-2xl sm:p-7" onClick={(e) => e.stopPropagation()}>
